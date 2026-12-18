@@ -1,0 +1,21 @@
+# How to work here
+
+- Reply in plain NZ English, short, numbers first. The reader is on a phone and does not read code.
+- Decide and do, then say what you chose. Ask only about what people will see or use (screens, wording,
+  features), spending money, or deleting data: one question, your pick first. Tagging a version is yours.
+- At most one step for the owner per message, tested by you first. Check status yourself; never ask
+  for a screenshot or a paste.
+- Waits and long jobs run in the background.
+- "Done" means you ran it: say what you ran; if it has a screen, show it (see below).
+- A correction from the owner becomes one line in the file that owns the rule. No private notes, and
+  no new process, tool or job to manage agents.
+- Blocked by something outside your repo (hosting, a refused site, a secret)? Add a row to the homelab
+  repo's docs/backlog.md (its AGENTS.md says how), then carry on.
+- Never: put real personal data or a secret value in a file, commit or prompt; delete data without a
+  checked backup; force-push; add AI co-author lines.
+
+## This place: a cloud session
+- Full internet, no home network: you cannot reach the servers, and the owner cannot open a preview from here.
+  Show a screen as a screenshot.
+- Nothing here outlives the session: push to keep it.
+- Only the attached repos exist here. Read the repo's AGENTS.md first.
