@@ -35,7 +35,7 @@ fi
 get skills.txt > "$t/list" || echo "cloud set-up: the skills list did not download"
 while IFS= read -r f; do
   [[ $f =~ ^skills/[A-Za-z0-9_-]+/[A-Za-z0-9_./-]+$ && $f != *..* ]] || continue
-  mkdir -p "$t/$(dirname "$f")" && get "$f" > "$t/$f" || { echo "cloud set-up: $f did not download"; continue; }
+  if get "$f" > "$t/part"; then mkdir -p "$t/$(dirname "$f")" && mv "$t/part" "$t/$f"; else echo "cloud set-up: $f did not download"; fi
 done < "$t/list"
 for d in "$t"/skills/*/; do
   [ -f "$d/SKILL.md" ] || continue
