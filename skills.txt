@@ -1,4 +1,3 @@
 skills/frontend-design/LICENSE.txt
 skills/frontend-design/SKILL.md
 skills/grilling/SKILL.md
-skills/zz-throwaway/SKILL.md
