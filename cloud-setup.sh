@@ -24,15 +24,22 @@ cat > /etc/claude-code/managed-settings.json <<'JSON'
 }
 JSON
 
-# 2. Standing orders (cloud-CLAUDE.md) and skills (skills/<name>/SKILL.md) from this repo, newest on REF.
-t=$(mktemp -d); mkdir -p ~/.claude/skills
-curl -fsSL --retry 3 --max-time 30 "https://codeload.github.com/Michael-A-Fry/standing-orders/tar.gz/refs/heads/$REF" \
-  | tar -xz -C "$t" --strip-components=1
-if [ "$(head -1 "$t/cloud-CLAUDE.md")" = "# How to work here" ] && [ "$(wc -l < "$t/cloud-CLAUDE.md")" -le 30 ]; then
-  cp "$t/cloud-CLAUDE.md" ~/.claude/CLAUDE.md
+# 2. Standing orders (cloud-CLAUDE.md) and skills (every file named in skills.txt) from this repo, newest on REF.
+#    Only raw.githubusercontent.com: a cloud session is refused GitHub's tarballs (403, 19 Dec 2026).
+get() { curl -fsSL --retry 3 --max-time 20 "https://raw.githubusercontent.com/Michael-A-Fry/standing-orders/$REF/$1"; }
+t=$(mktemp -d); got=""
+get cloud-CLAUDE.md > "$t/orders" || true
+if [ "$(head -1 "$t/orders")" = "# How to work here" ] && [ "$(wc -l < "$t/orders")" -le 30 ]; then
+  mkdir -p ~/.claude && cp "$t/orders" ~/.claude/CLAUDE.md
 fi
+get skills.txt > "$t/list" || echo "cloud set-up: the skills list did not download"
+while IFS= read -r f; do
+  [[ $f =~ ^skills/[A-Za-z0-9_-]+/[A-Za-z0-9_./-]+$ && $f != *..* ]] || continue
+  mkdir -p "$t/$(dirname "$f")" && get "$f" > "$t/$f" || { echo "cloud set-up: $f did not download"; continue; }
+done < "$t/list"
 for d in "$t"/skills/*/; do
-  [ -f "$d/SKILL.md" ] && rm -rf ~/.claude/skills/"$(basename "$d")" && cp -r "$d" ~/.claude/skills/
+  [ -f "$d/SKILL.md" ] || continue
+  n=$(basename "$d"); mkdir -p ~/.claude/skills; rm -rf ~/.claude/skills/"$n"; cp -r "$d" ~/.claude/skills/"$n"; got="$got $n"
 done
-echo "cloud set-up: orders $(wc -l < ~/.claude/CLAUDE.md 2> /dev/null || echo 0) lines; skills: $(cd ~/.claude/skills && echo *)"
-exit 0  # a failed fetch must not stop the session from starting
+echo "cloud set-up: orders $(wc -l < ~/.claude/CLAUDE.md 2> /dev/null || echo 0) lines; skills from git:${got:- none}"
+exit 0  # a failed download must not stop the session from starting
