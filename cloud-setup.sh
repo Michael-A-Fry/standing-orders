@@ -15,7 +15,8 @@ cat > /etc/claude-code/managed-settings.json <<'JSON'
       "Agent", "Skill", "Artifact", "ArtifactComments", "ArtifactData", "SendUserFile",
       "NotebookEdit", "mcp__claude-code-remote", "mcp__github", "mcp__Gmail",
       "mcp__Google_Calendar", "mcp__Google_Drive", "mcp__Claude_Docs", "mcp__Todoist"],
-    "deny": ["Bash(git push --force*)", "Bash(git push -f*)", "Bash(git push*--delete*main*)",
+    "deny": ["Bash(git push --force*)", "Bash(git push -f*)", "Bash(git push * --force*)", "Bash(git push * -f*)",
+      "Bash(git push * +*)", "Bash(git push*--mirror*)", "Bash(git push*--delete*main*)", "Bash(git push* :main*)",
       "Bash(git branch -D main*)", "Bash(rm -rf /*)"]
   },
   "autoContinueAtUsageLimit": true,
