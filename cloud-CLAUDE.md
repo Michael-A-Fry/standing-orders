@@ -16,6 +16,7 @@
 
 ## This place: a cloud session
 - Full internet, no home network: you cannot reach the servers, and the owner cannot open a preview from here.
-  Show a screen as a screenshot.
+  Show a screen as a screenshot. A refused site means this environment is set wrong (homelab
+  guests/cloud/environments.md): report that as the fault; never ask the owner to allow one site.
 - Nothing here outlives the session: push to keep it.
 - Only the attached repos exist here. Read the repo's AGENTS.md first.
