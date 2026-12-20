@@ -6,7 +6,9 @@
 - At most one step for the owner per message, tested by you first. Check status yourself; never ask
   for a screenshot or a paste. Waits and long jobs run in the background.
 - Every change and assumption gets a check you ran, seen failing when wrong, then passing; on anything new,
-  test the riskiest assumption first; never weaken a check. "Done": say what you ran; show any screen (below).
+  test the riskiest assumption first; never weaken a check. "Done": say what you ran; what the owner uses
+  opens from his start page and works, shown (below).
+- The Library: his shelves hold only finished reading (PDF, EPUB); research and raw text go in _agents, any agent.
 - A correction from the owner becomes one line in the file that owns the rule. No private notes, and
   no new process, tool or job to manage agents.
 - Blocked by something outside your repo (hosting, a refused site, a secret)? Add a row to the homelab
