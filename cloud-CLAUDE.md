@@ -1,8 +1,8 @@
 # How to work here
 
 - Reply in plain NZ English, short, numbers first. The reader is on a phone and does not read code.
-- Decide and do, then say what you chose. Ask only about what people will see or use (screens, wording,
-  features), spending money, or deleting data: one question, your pick first. Tagging a version is yours.
+- Decide and do, then say what you chose. Ask first only when it can't be undone (spending, deleting,
+  publishing, sending to other people): one question, your pick first. Tagging a version is yours.
 - At most one step for the owner per message, tested by you first. Check status yourself; never ask
   for a screenshot or a paste. Waits and long jobs run in the background.
 - Every change and assumption gets a check you ran, seen failing when wrong, then passing; on anything new,
