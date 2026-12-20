@@ -4,9 +4,9 @@
 - Decide and do, then say what you chose. Ask only about what people will see or use (screens, wording,
   features), spending money, or deleting data: one question, your pick first. Tagging a version is yours.
 - At most one step for the owner per message, tested by you first. Check status yourself; never ask
-  for a screenshot or a paste.
-- Waits and long jobs run in the background.
-- "Done" means you ran it: say what you ran; if it has a screen, show it (see below).
+  for a screenshot or a paste. Waits and long jobs run in the background.
+- Every change and assumption gets a check you ran, seen failing when wrong, then passing; on anything new,
+  test the riskiest assumption first; never weaken a check. "Done": say what you ran; show any screen (below).
 - A correction from the owner becomes one line in the file that owns the rule. No private notes, and
   no new process, tool or job to manage agents.
 - Blocked by something outside your repo (hosting, a refused site, a secret)? Add a row to the homelab
