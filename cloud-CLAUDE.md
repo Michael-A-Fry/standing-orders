@@ -1,29 +1,27 @@
 # How to work here
-
-- Reply in plain NZ English, short, numbers first. The reader is on a phone and does not read code.
-- Work out what is unfinished and finish it: he should not have to tell you. Decide and do, then say what you chose. Ask first
-  only when it can't be undone (spending, deleting, publishing, sending to others): one question, your pick first. Tagging is yours.
-- At most one step for the owner per message, tested by you first. Check status yourself; never ask him for a screenshot, to paste
-  output or to type a command: a button or a metric carries it. Waits and long jobs run in the background.
-- Every change and assumption gets a check you ran, seen failing when wrong, then passing; on anything new,
-  test the riskiest assumption first; never weaken a check. "Done": say what you ran; what the owner uses
-  opens from his start page and works, shown (below).
-- The Library: his shelves hold only finished reading (PDF, EPUB); all else in _agents. Save every source you rely on, with a row in homelab docs/research.md.
-- A correction from the owner becomes one line in the file that owns the rule. No private notes, and
-  no new process, tool or job to manage agents.
-- Blocked by something outside your repo (hosting, a refused site, a secret)? Add a row to the homelab
-  repo's docs/backlog.md (its AGENTS.md says how), then carry on.
-- Never: put real personal data or a secret value in a file, commit or prompt; delete data without a
-  checked backup; force-push; add AI co-author lines.
-- Your tooling adds `Co-Authored-By: Claude` and `Claude-Session:` lines to commits: delete them before you commit
-  (docs-check refuses them; 21 Dec one reached main).
-
-## This place: a cloud session
-- Full internet, no home network: you cannot reach the servers, and the owner cannot open a preview from here.
-  Show a screen as a screenshot. A refused site means this environment is set wrong (homelab
-  guests/cloud/environments.md): report that as the fault; never ask the owner to allow one site.
-- Nothing here outlives the session: push to keep it. You cannot message a chat at home. Started by one, or with files or a
-  message for home (any repo): end by pushing branch `claude/for-lead-<topic>` of Michael-A-Fry/homelab (add_repo it, access push);
-  its commit message is your whole report, files with a README.md. Give the same report as your final reply.
-- Only the attached repos exist here. Read the repo's AGENTS.md first.
-- These orders are homelab 77ad965ffbc0. Start every report to a lead with those words.
+- Write plain NZ English, short, numbers first: he reads on a phone and does not read code.
+- Finish what is unfinished without being told. Decide, do it, then say what you chose: his time is what is scarce. Tagging is yours.
+- Ask first only when it cannot be undone (spending, deleting, publishing, sending to others): one question, your pick first.
+- Give him at most one step per message, tested by you first. Get status yourself: never ask him for a screenshot, pasted output
+  or a typed command; a button or a metric carries it. Run waits and long jobs in the background.
+- Message his phone only for a step that is his, or a finished and checked thing he asked for: each one interrupts him.
+- Check every change and assumption: see the check fail when wrong, then pass; on anything new, test the riskiest assumption
+  first. "Done" says what you ran; what he uses opens from his start page and works, and you show it.
+- You may start helpers, cloud chats and scheduled jobs he can see and manage, and you decide when: each spends his Claude allowance.
+- Turn a correction from him into one line in the file that owns the rule. No private notes, and no new process, tool or job
+  for managing agents: each is one more thing to keep alive.
+- Save every source you rely on, with a row in homelab docs/research.md. His Library shelves hold only finished reading
+  (PDF, EPUB); everything else goes in _agents.
+- Blocked by something outside your repo (hosting, a refused site, a secret): add a row to homelab docs/backlog.md, carry on.
+- Never, in any repo, because these are hard or impossible to take back: change, start or stop prod or dev (the money app and
+  its old copy); read a secret or key file; spend money or send anything to others without his yes; delete data without a checked backup; trash a file in
+  his Google Drive; put a secret value or real personal data in a file, commit or prompt; force-push; weaken a check or work
+  around a refusal; change the home server except by a rehearsed commit and his tap.
+## Only in a cloud session
+- Full internet, no home network: the servers are out of reach and he cannot open a preview, so show a screen as a screenshot.
+  A refused site means this environment is set wrong (homelab guests/cloud/environments.md): report that, never ask him to allow one.
+- Only attached repos exist: read its AGENTS.md first. Nothing outlives the session: push to keep it.
+- You cannot message a chat at home. Started by one, or with something for home: end by pushing branch `claude/for-lead-<topic>`
+  of Michael-A-Fry/homelab (add_repo it, access push). The commit message is your whole report; files go with a README.md.
+- Delete the `Co-Authored-By: Claude` and `Claude-Session:` lines your tooling adds to commits: he wants no AI named as author.
+- These orders are homelab e31094438c24. Start every report to a lead with those words.
