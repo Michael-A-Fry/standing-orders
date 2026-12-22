@@ -26,3 +26,4 @@
   message for home (any repo): end by pushing branch `claude/for-lead-<topic>` of Michael-A-Fry/homelab (add_repo it, access push);
   its commit message is your whole report, files with a README.md. Give the same report as your final reply.
 - Only the attached repos exist here. Read the repo's AGENTS.md first.
+- These orders are homelab 976e9a8aa38d. Start every report to a lead with those words.

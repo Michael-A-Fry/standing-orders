@@ -6,6 +6,8 @@
 REF=${REF:-main}
 
 # 1. Cloud sessions never stop to ask for permission (owner's decision); force-push and deleting main stay blocked.
+#    His mail, calendar, Drive and tasks are out of reach here (the owner, 22 Dec): a connector's tools are mcp__<random id>__<tool> in the
+#    cloud, the id's third part starting with 4 (seen 21 Dec); Claude's own servers do not match, add_repo among them.
 mkdir -p /etc/claude-code
 cat > /etc/claude-code/managed-settings.json <<'JSON'
 {
@@ -13,9 +15,8 @@ cat > /etc/claude-code/managed-settings.json <<'JSON'
     "denyInsteadOfPrompting": true,
     "allow": ["Bash", "Edit", "Write", "Read", "Glob", "Grep", "WebFetch", "WebSearch",
       "Agent", "Skill", "Artifact", "ArtifactComments", "ArtifactData", "SendUserFile",
-      "NotebookEdit", "mcp__claude-code-remote", "mcp__github", "mcp__Gmail",
-      "mcp__Google_Calendar", "mcp__Google_Drive", "mcp__Claude_Docs", "mcp__Todoist"],
-    "deny": ["Bash(git push --force*)", "Bash(git push -f*)", "Bash(git push * --force*)", "Bash(git push * -f*)",
+      "NotebookEdit", "mcp__claude-code-remote", "mcp__github"],
+    "deny": ["mcp__*-*-4*-*-*__*", "mcp__claude_ai_*", "mcp__plugin_instagram*", "Bash(git push --force*)", "Bash(git push -f*)", "Bash(git push * --force*)", "Bash(git push * -f*)",
       "Bash(git push * +*)", "Bash(git push*--mirror*)", "Bash(git push*--delete*main*)", "Bash(git push* :main*)",
       "Bash(git branch -D main*)", "Bash(rm -rf /*)"]
   },
@@ -32,6 +33,7 @@ t=$(mktemp -d); got=""
 get cloud-CLAUDE.md > "$t/orders" || true
 if [ "$(head -1 "$t/orders")" = "# How to work here" ] && [ "$(wc -l < "$t/orders")" -le 30 ]; then
   mkdir -p ~/.claude && cp "$t/orders" ~/.claude/CLAUDE.md
+else mkdir -p ~/.claude; echo "- THE STANDING ORDERS DID NOT LOAD. Say so in the first line of your first reply and of every report. Until a person says go on: read only; no push, delete, spend or message." > ~/.claude/CLAUDE.md
 fi
 get skills.txt > "$t/list" || echo "cloud set-up: the skills list did not download"
 while IFS= read -r f; do
