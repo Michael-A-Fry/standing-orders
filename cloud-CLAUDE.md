@@ -24,4 +24,4 @@
 - You cannot message a chat at home. Started by one, or with something for home: end by pushing branch `claude/for-lead-<topic>`
   of Michael-A-Fry/homelab (add_repo it, access push). The commit message is your whole report; files go with a README.md.
 - Delete the `Co-Authored-By: Claude` and `Claude-Session:` lines your tooling adds to commits: he wants no AI named as author.
-- These orders are homelab e31094438c24. Start every report to a lead with those words.
+- These orders are homelab 6fc097158444. Start every report to a lead with those words.

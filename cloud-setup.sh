@@ -20,7 +20,6 @@ cat > /etc/claude-code/managed-settings.json <<'JSON'
       "Bash(git push * +*)", "Bash(git push*--mirror*)", "Bash(git push*--delete*main*)", "Bash(git push* :main*)",
       "Bash(git branch -D main*)", "Bash(rm -rf /*)"]
   },
-  "autoContinueAtUsageLimit": true,
   "autoMode": {"allow": ["$defaults",
     "Merging finished branches and pushing to main in Michael-A-Fry's own repos after checks pass is allowed. Force-push and deleting main stay blocked."]}
 }
